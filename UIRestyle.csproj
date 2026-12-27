@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>UIRestyle</AssemblyName>
+    <RootNamespace>UIRestyle</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- no debug data: it carries the folders of the machine that built it -->
+    <DebugType>none</DebugType>
+    <ModHelperSourceGenerators>false</ModHelperSourceGenerators>
+    <ModHelperMSBuildTasks>false</ModHelperMSBuildTasks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+    <EmbeddedResource Include="Resources\Fonts\*" />
+    <EmbeddedResource Include="Resources\Medallions\*" />
+  </ItemGroup>
+  <Import Project="btd6.targets" />
+  <ItemGroup>
+    <Reference Include="$(Il2CppAssemblies)\UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
